@@ -1,0 +1,22 @@
+﻿@foreach (var order in Model)
+{
+    <div class="card p-3 mb-3">
+        <h5>Order #@order.Id</h5>
+        <p>Total: @order.TotalPrice ₼</p>
+
+        <ul>
+            @foreach (var item in order.OrderItems)
+            {
+                <li>
+                    @item.Product.Name |
+                    @item.Quantity x @item.UnitPrice ₼
+                </li>
+            }
+        </ul>
+
+        <form asp-action="DeleteOrder" method="post">
+            <input type="hidden" name="id" value="@order.Id" />
+            <button class="btn btn-danger btn-sm">Delete</button>
+        </form>
+    </div>
+}
